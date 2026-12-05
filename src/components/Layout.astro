@@ -1,6 +1,7 @@
 ---
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
+import Analytics from "./Analytics.astro";
 import { profile } from "../lib/profile";
 import "@fontsource-variable/ibm-plex-sans/standard.css";
 import "@fontsource-variable/ibm-plex-sans/standard-italic.css";
@@ -129,6 +130,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
       </main>
       <Footer />
     </div>
+    <Analytics />
     <script>
       const blocks = document.querySelectorAll<HTMLPreElement>("pre.mermaid");
       if (blocks.length > 0) {

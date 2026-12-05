@@ -30,6 +30,7 @@
     "glob": "^13.0.6",
     "mermaid": "^11.13.0",
     "playwright": "^1.58.2",
+    "posthog-js": "1.457.11",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
   },

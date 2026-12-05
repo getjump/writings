@@ -1,0 +1,49 @@
+---
+// Web analytics: PostHog Cloud EU through the e.getjump.me proxy (~/Own/metrics-edge), cookieless:
+// nothing is stored in the browser, PostHog counts visitors by a daily-salted hash of IP and browser.
+// Only the production host sends events, so previews and localhost stay silent.
+// What is collected is described on /privacy/.
+---
+
+<script>
+  import posthog from "posthog-js/dist/module.slim.no-external";
+
+  if (location.hostname === "getjump.me") {
+    posthog.init("phc_tRUr4PfoicZzgMbvGNbivDuvyc2A2E39fxRQRiA3NFea", {
+      api_host: "https://e.getjump.me",
+      ui_host: "https://eu.posthog.com",
+      cookieless_mode: "always",
+      person_profiles: "never",
+      mask_personal_data_properties: true,
+      autocapture: false,
+      capture_pageview: true,
+      capture_pageleave: true,
+      capture_dead_clicks: false,
+      capture_exceptions: false,
+      capture_performance: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+      disable_web_experiments: true,
+      disable_product_tours: true,
+      disable_conversations: true,
+      advanced_disable_flags: true,
+    });
+
+    // The funnel ends in a click that leaves the page: CV, email, profiles, projects.
+    document.addEventListener("click", (event) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link) return;
+      const url = new URL(link.href, location.href);
+      let kind: string;
+      if (url.protocol === "mailto:") kind = "email";
+      else if (url.host !== location.host) kind = "outbound";
+      else if (/\.(pdf|json)$/.test(url.pathname)) kind = "download";
+      else return;
+      posthog.capture("link_click", {
+        kind,
+        target: kind === "email" ? "email" : url.host + url.pathname,
+        text: link.textContent?.trim().slice(0, 80),
+      });
+    });
+  }
+</script>
