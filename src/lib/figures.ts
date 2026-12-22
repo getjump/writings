@@ -64,11 +64,23 @@ const content: Record<string, { title?: string; blocks: (figure: Node) => string
       list(texts(figure, "md__cap")),
     ],
   },
-  RotationTimeline: { blocks: htmlTables },
+  RotationTimeline: {
+    blocks: (figure) => [
+      ...htmlTables(figure),
+      table([
+        ["Date, 2026", "Event", "Details"],
+        ...all(figure, hasClass("rt__ev")).map(({ properties }) => {
+          const [event, details, date] = String(properties!.dataTip).split("|");
+          return [date, event, details];
+        }),
+      ]),
+    ],
+  },
   Heartbeat: {
     blocks: (figure) => [
       list(all(figure, hasClass("hb__tile")).map((tile) => `${texts(tile, "hb__num")[0]}: ${texts(tile, "hb__what")[0]}`)),
       list(all(figure, hasClass("hb__dial")).map((dial) => `${texts(dial, "hb__dialtitle")[0]}: ${texts(dial, "hb__dialline")[0]}`)),
+      `Longest silence: ${texts(figure, "hb__lane").map((lane, index) => `${lane} ${texts(figure, "hb__max")[index]}`).join(", ")}.`,
     ],
   },
   MoneyFlow: { blocks: htmlTables },
@@ -98,7 +110,9 @@ const content: Record<string, { title?: string; blocks: (figure: Node) => string
     title: "Distributions of the IRT parameters",
     blocks: (figure) => [
       table([["Contributor strictness (theta)", "Contributors"], ...bins(figure, "theta")]),
+      `Contributor strictness: ${texts(figure, "theta-mean-label")[0].replace("=", " ")}.`,
       table([["Game x GPU difficulty (d)", "Pairs"], ...bins(figure, "diff")]),
+      `Game x GPU difficulty: ${texts(figure, "diff-mean-label")[0].replace("=", " ")}.`,
     ],
   },
   ConfusionMatrices: {

@@ -38,11 +38,11 @@ test("post Markdown keeps every section and code block of the page", async ({ pa
 
 test("post Markdown carries the data of the figures", async ({ request }) => {
   const protondb = await (await request.get(markdownPath(posts[0]))).text();
-  for (const fact of ["| works_oob | tinkering | 4748 | 40% |", "+IRT (Phase 12): 0.754", "| borked | 1138 (89%) |", "Contributor strictness (theta)"]) {
+  for (const fact of ["| works_oob | tinkering | 4748 | 40% |", "+IRT (Phase 12): 0.754", "| borked | 1138 (89%) |", "mean 1.71", "mean -1.11", "Contributor strictness (theta)"]) {
     expect(protondb).toContain(fact);
   }
   const huntrole = await (await request.get(markdownPath(posts[2]))).text();
-  for (const fact of ["~/.config/gh/hosts.yml", "npm-cli.js, lib/cli.js", "Uninstalling the extension removes none of this.", "126 installs on 16 Nov", "| Treasury | LI.FI bridge and swaps |", "200.6 min"]) {
+  for (const fact of ["~/.config/gh/hosts.yml", "npm-cli.js, lib/cli.js", "Uninstalling the extension removes none of this.", "126 installs on 16 Nov", "| Treasury | LI.FI bridge and swaps |", "200.6 min", "MAL-2026-14545", "Early wallet 11.1 days"]) {
     expect(huntrole).toContain(fact);
   }
   expect(huntrole.match(/^\*\*Figure: /gm)).toHaveLength(7);
@@ -56,6 +56,7 @@ test("missing Markdown pages answer 404 and are not labelled as Markdown", async
 
 test("cv.md carries the same facts as cv.json and no private fields", async ({ request }) => {
   const cv = await (await request.get("/cv.json")).json();
+  expect(cv.basics.availability).toContain("Open to remote roles");
   const body = await (await request.get("/cv.md")).text();
   for (const role of cv.work) for (const text of [role.name, role.position, role.summary, ...role.highlights]) expect(body).toContain(text);
   for (const project of cv.projects) expect(body).toContain(`[${project.name}](${project.url})`);

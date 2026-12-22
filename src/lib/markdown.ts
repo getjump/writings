@@ -170,7 +170,7 @@ export function llmsText(posts: Post[]) {
     list([
       "Every page except the search page has a Markdown version: replace the last slash of its address with `.md`. The home page is `/index.md`.",
       "The same address returns Markdown when the request has the header `Accept: text/markdown`.",
-      "Figures in the posts are given as text and tables in the Markdown version.",
+      "Figures in the posts are given as text and tables in the Markdown version, without the interactive details.",
     ]),
   ]);
 }

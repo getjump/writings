@@ -1,6 +1,8 @@
 This site counts visits with PostHog (EU cloud, Frankfurt). Requests go through my own proxy at
-e.getjump.me on Cloudflare. There are no cookies, nothing is stored in your browser, no ads,
-no session recordings and no tracking across other websites.
+e.getjump.me on Cloudflare. Cloudflare Web Analytics separately counts page views
+and measures loading speed. There are no cookies, no ads, no session recordings and no tracking
+across other websites. The only thing stored in your browser is the light or dark theme, if you
+switch it with the button.
 
 ## What is recorded
 
