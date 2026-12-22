@@ -4,7 +4,7 @@
     "label": "Senior Backend Engineer (Go)",
     "email": "contact@getjump.me",
     "url": "https://getjump.me/hire/",
-    "summary": "I build production Go services: search-results APIs, asynchronous logistics workflows and promotion systems. My work at Aviasales, Uzum and Avito spans performance profiling, PostgreSQL data modelling, Kafka, transactional outbox, SLOs and incident response.",
+    "summary": "I build and run high-load backend systems in Go. Four years in production at Avito (classifieds, ~50M monthly users), Aviasales (flight search, ~15M) and Uzum (e-commerce logistics).",
     "location": {
       "city": "Belgrade",
       "countryCode": "RS"
@@ -28,11 +28,12 @@
       "position": "Senior Go Engineer",
       "startDate": "2026-04",
       "endDate": "2026-09",
-      "summary": "Backend for the marketplace's parcel-sorting warehouses. Go, PostgreSQL and asynchronous workflows over Kafka.",
+      "summary": "Backend for the marketplace's parcel sorting centers. Go, PostgreSQL, Kafka, Kubernetes.",
       "highlights": [
-        "Took phase 2 of the sorting-center program from PRD to production in 4 months: domain and PostgreSQL data model, Kafka integration via transactional outbox, and most of the service implementation. Live at the first sorting center; rollout to approximately 10 centers was planned.",
-        "Designed per-item routing over a graph of sorting walls and cells, with topology checks and load balancing across duplicate walls.",
-        "Encoded sorting rules as domain invariants in a dedicated stage-transition module and defined SLOs for core operations."
+        "Took a three-stage parcel sorting service from product requirements to production at the first sorting center in 4 months. Wrote most of it: domain model, PostgreSQL schema with partitioned tables, Kafka integration through a transactional outbox.",
+        "Pushed for computing each item's route once, on arrival, over the initial plan to search the graph of walls and cells on every scan. This kept route search off the scan path.",
+        "Moved sorting rules into one stage-transition module that enforces them as domain invariants, and closed an authorization gap between warehouses.",
+        "Set up observability from scratch: SLOs, metrics, dashboards, alerts and tracing."
       ]
     },
     {
@@ -40,12 +41,13 @@
       "position": "Backend Engineer (Go)",
       "startDate": "2024-03",
       "endDate": "2026-04",
-      "summary": "Search-results API for a flight-search platform.",
+      "summary": "Search results API for a flight search platform. Go, Kafka, KVRocks, Kubernetes, AWS, Yandex Cloud.",
       "highlights": [
-        "Improved search-results API latency through pprof-driven profiling, caching and request shaping.",
-        "Freed approximately 1 GB of RAM per instance (approximately 30%) across hundreds of instances by fixing memory leaks and retuning caches.",
-        "Designed and shipped config-driven badges with the expr expression language. Moved badge logic from iOS, Android and web clients to the backend; rollout went from a sprint plus mobile releases to a 30-minute config change.",
-        "Wrote a search-results storage design from access-pattern analysis and load projections across three data centers. It started the redesign; the Search team implemented its own version."
+        "Freed ~1 GB of RAM per instance (~30%) across hundreds of instances by fixing memory leaks and retuning caches.",
+        "Moved badge logic from the iOS, Android and web clients to backend config. A badge change went from about a sprint plus app releases to a 30-minute config edit.",
+        "Cut badge calculation from 2.03 s to 33 ms in a benchmark by precomputing values and restructuring data; the change shipped to production.",
+        "Built an assistant on the company's Gemini that explained how badges work, generated configs and broke down complex expressions.",
+        "Wrote the design doc that started the redesign of search-results storage across three data centers. The Search team owned the final solution."
       ]
     },
     {
@@ -53,11 +55,12 @@
       "position": "Backend Engineer",
       "startDate": "2022-08",
       "endDate": "2023-12",
-      "summary": "Paid promotions and Billing integration. Go and PHP.",
+      "summary": "Paid promotions and Billing integration for a classifieds platform. Go, PHP, PostgreSQL, Redis, Kubernetes.",
       "highlights": [
-        "Owned SLOs, alerting, tail-latency and timeout fixes across 20+ promotion microservices, keeping 99.9%+ availability at approximately 3.5k RPS.",
-        "Migrated a Redis cache serving approximately 3.5k RPS from a single instance to a sharded cluster with a phased rollout.",
-        "Designed a feature-flagged cutover from legacy promotions to a new architecture, with fail-safes and rollback; delivered Billing integration for a new paid feature."
+        "Owned SLOs, alerting, on-call dashboards and timeout fixes for 20+ promotion microservices: 99.9%+ availability at ~3.5k RPS.",
+        "Took on a long-standing fraud problem that nobody owned: led the investigation across Billing and promotion services, found the root cause and drove mitigations. Confirmed losses were several million RUB.",
+        "Designed the feature-flagged cutover of promotions from the legacy implementation to a new architecture, with fail-safes and rollback.",
+        "Migrated a ~3.5k RPS Redis cache from a single instance to a sharded cluster with a phased ramp-up."
       ]
     },
     {
@@ -88,46 +91,60 @@
   "skills": [
     {
       "name": "Backend engineering",
-      "keywords": ["Go (Golang)", "concurrency", "pprof", "SQL", "Python", "REST", "gRPC", "Protobuf"]
+      "keywords": ["Go (Golang)", "concurrency", "pprof", "SQL", "Python", "REST", "OpenAPI", "gRPC-style RPC"]
     },
     {
       "name": "Data and distributed systems",
-      "keywords": ["PostgreSQL", "Kafka", "Redis Cluster", "transactional outbox", "idempotent consumers", "event-driven architecture"]
+      "keywords": ["PostgreSQL", "Kafka", "Redis Cluster", "KVRocks", "transactional outbox", "event-driven architecture"]
     },
     {
       "name": "Reliability and delivery",
       "keywords": ["SLOs and SLIs", "Prometheus", "Grafana", "Jaeger", "OpenTelemetry", "incident response", "Docker", "Kubernetes", "CI/CD"]
     },
     {
-      "name": "AI-agent tooling (personal projects)",
-      "keywords": ["Claude Code", "Codex", "MCP", "agent skills", "LLM APIs", "structured output"]
+      "name": "AI-assisted engineering",
+      "keywords": ["Claude Code", "Codex", "Gemini", "MCP", "agent skills", "LLM APIs"]
     }
   ],
   "projects": [
     {
+      "name": "airbag",
+      "description": "Sandbox for coding agents: the agent works in a copy-on-write branch of your workspace, and you review the result once. Early v0.",
+      "url": "https://github.com/getjump/airbag",
+      "type": "Personal, open source",
+      "keywords": ["Go", "AI agents", "sandboxing"]
+    },
+    {
+      "name": "tachyon",
+      "description": "LLM inference engine and server for Apple Silicon, with a portable CPU backend. Research-grade.",
+      "url": "https://github.com/getjump/tachyon",
+      "type": "Personal, open source",
+      "keywords": ["Rust", "LLM inference", "MLX"]
+    },
+    {
+      "name": "llm-benches",
+      "description": "LLM benchmarks with real costs, published at bench.getjump.me.",
+      "url": "https://github.com/getjump/llm-benches",
+      "type": "Personal, open source",
+      "keywords": ["Python", "LLM", "benchmarks"]
+    },
+    {
       "name": "pr-review",
-      "description": "An agent skill that reviews a pull request by running it: three builds, one subtraction, then probes for behavior that tests do not cover.",
+      "description": "Agent skill that reviews a pull request by running the old tests against the new code.",
       "url": "https://github.com/getjump/pr-review",
       "type": "Personal, open source",
       "keywords": ["AI agents", "code review", "testing"]
     },
     {
       "name": "ProtonDB compatibility prediction",
-      "description": "A two-stage LightGBM classifier predicting Linux game compatibility from 350K+ community reports. Built with Claude Code as a research partner; per-game F1 of 0.871.",
+      "description": "Predicts Linux game compatibility from 350K+ community reports, 0.871 F1. Built with Claude Code as a research partner.",
       "url": "https://github.com/getjump/protondb-game-compatibility-prediction",
       "type": "Personal, open source",
       "keywords": ["Python", "LightGBM", "structured output"]
     },
     {
-      "name": "Graph LLM Chat",
-      "description": "A local-first branching chat UI with streaming, token accounting, summarization at context limits and multi-server MCP integration.",
-      "url": "https://github.com/getjump/graph-llm-chat",
-      "type": "Personal, open source",
-      "keywords": ["TypeScript", "LLM", "MCP"]
-    },
-    {
       "name": "PHP: The Right Way, Russian translation",
-      "description": "Russian translation of PHP: The Right Way, maintained by the community.",
+      "description": "Russian translation of PHP: The Right Way, 390+ stars on GitHub.",
       "url": "https://github.com/getjump/ru-php-the-right-way",
       "type": "Open-source translation",
       "keywords": ["PHP", "documentation"]
@@ -139,6 +156,6 @@
   ],
   "meta": {
     "canonical": "https://getjump.me/cv.json",
-    "lastModified": "2026-10-12"
+    "lastModified": "2026-12-22"
   }
 }

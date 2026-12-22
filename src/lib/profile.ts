@@ -2,7 +2,7 @@ import cv from "../data/cv.json";
 
 export const profile = cv;
 export const personId = `${profile.basics.url}#person`;
-export const availability = "Based in Belgrade, Serbia. Open to senior Go/backend roles, remote work, B2B contracts and relocation with work-permit sponsorship.";
+export const availability = "Based in Belgrade, Serbia. Open to remote roles, B2B contracts and relocation to the Netherlands or Germany with visa sponsorship.";
 
 export const person = {
   "@type": "Person",
