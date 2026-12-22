@@ -37,7 +37,7 @@
       let kind: string;
       if (url.protocol === "mailto:") kind = "email";
       else if (url.host !== location.host) kind = "outbound";
-      else if (/\.(pdf|json)$/.test(url.pathname)) kind = "download";
+      else if (/\.(pdf|json|md)$/.test(url.pathname)) kind = "download";
       else return;
       posthog.capture("link_click", {
         kind,

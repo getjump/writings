@@ -20,7 +20,7 @@ const profilePage = {
 
 <Layout
   title="Pavel Savinov - Senior Go Backend Engineer in Belgrade"
-  description={`${profile.basics.summary} ${availability}`}
+  description="Senior Go backend engineer in Belgrade. Four years in production at Avito, Aviasales and Uzum. Open to remote, B2B and relocation. CV and contacts."
 >
   <StructuredData slot="head" nodes={[person, profilePage]} />
   <link slot="head" rel="alternate" type="application/json" href="/cv.json" title="Pavel Savinov - public CV" />
@@ -96,7 +96,7 @@ const profilePage = {
         <a href={`mailto:${profile.basics.email}`}>Email me</a> with the role or the problem you're working on.
       </p>
       <p class="profile-resources">
-        <a href="/cv.pdf">CV (PDF)</a>{" / "}<a href="/cv.json">CV (JSON)</a>.
+        <a href="/cv.pdf">CV (PDF)</a>{" / "}<a href="/cv.json">CV (JSON)</a>{" / "}<a href="/cv.md">CV (Markdown)</a>.
         Profile updated <time datetime={profile.meta.lastModified}>{new Date(`${profile.meta.lastModified}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>.
       </p>
     </Prose>

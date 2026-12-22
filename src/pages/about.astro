@@ -12,7 +12,7 @@ const posts = sortByDate(await getCollection("posts"));
 
 <Layout
   title="About Pavel Savinov - Go Backend Engineer"
-  description={profile.basics.summary}
+  description="Pavel Savinov, senior Go backend engineer in Belgrade: public projects, writing on distributed systems and AI agents, CV and contacts."
 >
   <StructuredData slot="head" nodes={[person, {
     "@type": "AboutPage",
@@ -29,7 +29,7 @@ const posts = sortByDate(await getCollection("posts"));
       <p>{availability}</p>
       <p>
         <a href="/hire/">Experience, skills and contact details</a>.
-        <a href="/cv.pdf">CV (PDF)</a>{" / "}<a href="/cv.json">CV (JSON)</a>.
+        <a href="/cv.pdf">CV (PDF)</a>{" / "}<a href="/cv.json">CV (JSON)</a>{" / "}<a href="/cv.md">CV (Markdown)</a>.
       </p>
 
       <h2>Selected public work</h2>

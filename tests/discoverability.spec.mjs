@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 const posts = [
   "/posts/01-protondb-compatibility-ml-x-claude",
   "/posts/02-detector-before-protocol",
+  "/posts/03-huntrole-fake-take-home",
 ];
 
 async function readGraph(page) {

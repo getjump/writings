@@ -1,7 +1,7 @@
 ---
 import Layout from "../components/Layout.astro";
 import StructuredData from "../components/StructuredData.astro";
-import { person, personId, profile } from "../lib/profile";
+import { intro, person, personId, profile } from "../lib/profile";
 import { formatDate, postPath, readingMinutes, sortByDate } from "../lib/posts";
 import { getCollection } from "astro:content";
 
@@ -32,9 +32,7 @@ const blogId = new URL("/#blog", Astro.site).href;
   <section class="intro">
     <h1 class="intro-title">Notes on distributed systems, testing and building with AI agents</h1>
     <p class="intro-text">
-      I'm <a href="/hire/" rel="author">{profile.basics.name}</a>, a senior backend engineer in
-      Belgrade with four years of production Go at Aviasales, Uzum and Avito. I write up what I
-      measured, broke or took apart, with the data. Open to remote backend roles.
+      I'm <a href="/hire/" rel="author">{profile.basics.name}</a>, {intro}
     </p>
   </section>
 

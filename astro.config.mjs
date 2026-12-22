@@ -21,6 +21,11 @@ const postLastmod = new Map(
     .filter(([, date]) => date),
 );
 
+const profileDate = JSON.parse(readFileSync(new URL("./src/data/cv.json", import.meta.url), "utf8")).meta.lastModified;
+const latestPost = [...postLastmod.values()].sort().at(-1);
+const latestProfile = [new Date(profileDate).toISOString(), latestPost].sort().at(-1);
+const pageLastmod = new Map([...postLastmod, ["/", latestPost], ["/about/", latestProfile], ["/hire/", latestProfile]]);
+
 export default defineConfig({
   site: "https://getjump.me",
   integrations: [
@@ -28,7 +33,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !/\/(search|404)\/?$/.test(new URL(page).pathname),
       serialize(item) {
-        const lastmod = postLastmod.get(new URL(item.url).pathname);
+        const lastmod = pageLastmod.get(new URL(item.url).pathname);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

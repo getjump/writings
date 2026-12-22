@@ -51,7 +51,7 @@ const jsonLd = {
 <Layout
   title={post.data.seoTitle ?? post.data.title}
   socialTitle={post.data.title}
-  description={post.data.description}
+  description={post.data.seoDescription ?? post.data.description}
   ogType="article"
   ogImage={ogImage}
   publishedTime={post.data.date}

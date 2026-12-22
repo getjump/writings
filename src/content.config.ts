@@ -7,6 +7,7 @@ const posts = defineCollection({
     title: z.string(),
     seoTitle: z.string().max(60).optional(),
     description: z.string(),
+    seoDescription: z.string().max(160).optional(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     ogImage: z.string().optional(),

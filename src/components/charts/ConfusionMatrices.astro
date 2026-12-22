@@ -213,6 +213,8 @@
 </style>
 
 <script>
+  import matrices from "../../data/confusion-matrices.json";
+
   type Theme = "light" | "dark";
   type RGB = [number, number, number];
 
@@ -247,34 +249,9 @@
     const wrap = document.getElementById("confusion-matrices");
     if (!wrap) return;
 
-    const labels = ["borked", "tinkering", "works_oob"];
+    const labels = matrices.labels;
 
-    const datasets: Record<string, { counts: number[][]; pcts: number[][] }> = {
-      report: {
-        counts: [
-          [8022, 1499, 328],
-          [879, 42031, 4321],
-          [219, 4748, 7661],
-        ],
-        pcts: [
-          [81, 15, 3],
-          [2, 89, 9],
-          [2, 38, 61],
-        ],
-      },
-      game: {
-        counts: [
-          [1138, 122, 16],
-          [115, 9699, 369],
-          [7, 206, 928],
-        ],
-        pcts: [
-          [89, 10, 1],
-          [1, 95, 4],
-          [1, 18, 81],
-        ],
-      },
-    };
+    const datasets: Record<string, { counts: number[][]; pcts: number[][] }> = { report: matrices.report, game: matrices.game };
 
     const SVG_NS = "http://www.w3.org/2000/svg";
     const CELL_SIZE = 70;

@@ -2,7 +2,7 @@
 import Layout from "../components/Layout.astro";
 import Heading from "../components/Heading.astro";
 import Prose from "../components/Prose.astro";
-import { profile } from "../lib/profile";
+import { Content } from "../content-pages/privacy.md";
 ---
 
 <Layout
@@ -12,30 +12,7 @@ import { profile } from "../lib/profile";
   <section class="privacy">
     <Heading as="h1">Privacy</Heading>
     <Prose>
-      <p>
-        This site counts visits with PostHog (EU cloud, Frankfurt). Requests go through my own proxy at
-        e.getjump.me on Cloudflare. There are no cookies, nothing is stored in your browser, no ads,
-        no session recordings and no tracking across other websites.
-      </p>
-      <h2>What is recorded</h2>
-      <p>
-        For each page view: the page address and title, the referring site, browser, operating system,
-        device type, screen size, language, time zone and country. The country comes from Cloudflare.
-        For clicks on links that leave the page (CV, email, profiles, other sites): the link target.
-        The proxy drops requests from known bots.
-      </p>
-      <h2>Unique visitors</h2>
-      <p>
-        To count unique visitors, PostHog hashes your IP address, browser user agent and the site domain
-        with a salt that changes every day, then discards the IP address and the user agent. The hash
-        cannot be reversed and does not link visits on different days. Visits to my other sites under
-        getjump.me on the same day may be counted as one visitor.
-      </p>
-      <h2>Retention and contact</h2>
-      <p>
-        PostHog keeps the events for up to a year. Questions:
-        <a href={`mailto:${profile.basics.email}`}>{profile.basics.email}</a>.
-      </p>
+      <Content />
     </Prose>
   </section>
 </Layout>

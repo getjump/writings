@@ -25,4 +25,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/seo.spec.mjs tests/theme.spec.mjs tests/discoverability.spec.mjs
+      - run: npx playwright test tests/seo.spec.mjs tests/theme.spec.mjs tests/discoverability.spec.mjs tests/agents.spec.mjs

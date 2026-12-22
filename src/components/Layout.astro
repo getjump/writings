@@ -3,6 +3,7 @@ import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
 import Analytics from "./Analytics.astro";
 import { profile } from "../lib/profile";
+import { markdownPath } from "../lib/markdown";
 import "@fontsource-variable/ibm-plex-sans/standard.css";
 import "@fontsource-variable/ibm-plex-sans/standard-italic.css";
 import "@fontsource/ibm-plex-mono/400.css";
@@ -50,6 +51,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
     <meta name="author" content={profile.basics.name} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     {!noindex && <link rel="canonical" href={canonicalURL.href} />}
+    {!noindex && <link rel="alternate" type="text/markdown" title="Markdown version" href={markdownPath(Astro.url.pathname)} />}
     <meta name="theme-color" content="#fafaf9" />
     <script is:inline>
       (() => {
@@ -123,6 +125,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
     <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
+    <!--email_off-->
     <div class="page">
       <Nav />
       <main>
@@ -130,6 +133,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
       </main>
       <Footer />
     </div>
+    <!--/email_off-->
     <Analytics />
     <script>
       const blocks = document.querySelectorAll<HTMLPreElement>("pre.mermaid");
